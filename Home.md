@@ -289,7 +289,7 @@ Creates a new <a href="#game">Game</a> instance.
 
 | Name | Description |
 | ---- | ----------- |
-| currentMove | *System.Int32*<br>Sets the <a href="#game.move">Game.Move</a>, starting at . |
+| currentMove | *System.Int32*<br>Sets the <a href="#game.movecount">Game.MoveCount</a>, starting at . |
 | currentPlayer | *System.Boolean*<br>Sets the <a href="#game.currentplayer">Game.CurrentPlayer</a>. |
 | rules | *Mate.Core.Abstractions.IChess*<br>A given <a href="#ichess">IChess</a> instance. |
 
@@ -320,7 +320,7 @@ Calculates the current score, based on the <a href="#game._captured">Game._captu
 
 Based on current <a href="#game">Game</a> implementation.
 
-### Move
+### MoveCount
 
 The current move being played in the <a href="#game">Game</a>.
 
@@ -338,7 +338,7 @@ Process a given move, depending on the <a href="#game.chess">Game.Chess</a> rule
 
 | Name | Description |
 | ---- | ----------- |
-| move | *Mate.Core.Abstractions.Move*<br>A legal <a href="#game.move">Game.Move</a> currently available to <a href="#game.currentplayer">Game.CurrentPlayer</a>. |
+| move | *Mate.Core.Abstractions.Move*<br>A legal <a href="#move">Move</a> currently available to <a href="#game.currentplayer">Game.CurrentPlayer</a>. |
 
 #### Returns
 
@@ -397,11 +397,11 @@ Process a given move.
 
 ### AvailableMoves
 
-List of <a href="#igame.move">IGame.Move</a> instances available for <a href="#igame.currentplayer">IGame.CurrentPlayer</a>.
+List of <a href="#move">Move</a> instances available for <a href="#igame.currentplayer">IGame.CurrentPlayer</a>.
 
 #### Returns
 
-A read-only collection of <a href="#igame.move">IGame.Move</a> instances.
+A read-only collection of <a href="#move">Move</a> instances.
 
 ### CapturedPieces
 
@@ -415,13 +415,13 @@ The current player to make the next move.
 
  for player with white pieces. Otherwise, player with black pieces.
 
-### Move
+### MoveCount
 
-The current move being played on this <a href="#igame">IGame</a> instance, starting at one.
+The current move count being played on this <a href="#igame">IGame</a> instance, starting at zero.
 
 #### Value
 
-A game move is a sequence of turns taken by players since the start of the game. Differently then what's usual in chess, it Will start at .
+A game move is a sequence of turns taken by players since the start of the game. Differently then what's usual in chess, it will start at .
 
 ### MoveEntries
 
@@ -433,7 +433,7 @@ A read-only collection of processed <a href="#moveentry">MoveEntry</a> instances
 
 ### Moves
 
-Notational list of moves, occuring at each chess <a href="#igame.move">IGame.Move</a>.
+Notational list of moves, occuring at each chess <a href="#igame.movecount">IGame.MoveCount</a>.
 
 ### Outcome
 
@@ -453,7 +453,7 @@ Process the given move, if it is possible.
 
 | Name | Description |
 | ---- | ----------- |
-| move | *Mate.Core.Abstractions.Move*<br>A given <a href="#igame.move">IGame.Move</a>. |
+| move | *Mate.Core.Abstractions.Move*<br>A given <a href="#move">Move</a>. |
 
 #### Returns
 
@@ -954,7 +954,7 @@ Implements a standard, two players, <a href="#mate.core.abstractions.game">Mate.
 Creates a new <a href="#standard\`1">Standard\`1</a><a href="#mate.core.abstractions.game">Mate.Core.Abstractions.Game</a> instance, to be played according to the given TChess rules. 
 - Player with white pieces starts first.
 - Each move is a composition of a <a href="#mate.core.abstractions.move">Mate.Core.Abstractions.Move</a> done by each player.
-- After each move, the <a href="#mate.core.abstractions.game.move">Mate.Core.Abstractions.Game.Move</a> counter is increased by one.
+- After each move, the <a href="#mate.core.abstractions.game.movecount">Mate.Core.Abstractions.Game.MoveCount</a> counter is increased by one.
 - The game ends when there are no available moves for a given player.
 - The game is a <a href="#mate.core.abstractions.outcome.stalemate">Mate.Core.Abstractions.Outcome.Stalemate</a> if the player with no moves is not checked.
 - The game is a <a href="#mate.core.abstractions.outcome.checkmate">Mate.Core.Abstractions.Outcome.Checkmate</a> if the player with no moves is checked. In this case, the other player wins.
@@ -972,6 +972,8 @@ Process a given move, according to the <a href="#mate.core.abstractions.game.cur
 #### Returns
 
  if the move was processed. Otherwise, return .
+
+*System.Collections.Generic.KeyNotFoundException:* Performing a move where <a href="#mate.core.abstractions.move.fromsquare">Mate.Core.Abstractions.Move.FromSquare</a> is empty yields an exception.
 
 
 ## Bishop
